@@ -8,24 +8,11 @@ The driver manages multiple independent event sources, each exposed as a separat
 Each device will generate I/O multiplexing using `poll()` and `select`. The project will use a kernel thread to simulate event generation.  
 ### Goals
 The primary goal of this project is to implement and demonstrate the following Linux kernel driver concepts:
-1. ****`poll()` & `select()` support****  
-* Enable blocking reads and event notification.
-* Allow user-space applications to monitor multiple devices simultaneously.
-2. ****Expose statistics via `/proc` or `/sys`****  
-* Per-device event count.
-* Number of reads.
-* Dropped events.
-3. ****Use `sysfs` instead of `ioctl`****
-* Configure devices via `sysfs` entries.
-4. ****Device Tree integration****
-* Define multiple event devices in Device Tree.
-* Dynamically create devices based on device entries.
-5. ****Top-half vs Bottom-half handling****
-* Simulate interrupt handling structure.
-* Use workqueues or similar mechanisms for deferred processing.
-6.**** Multiple device instances****
-* Implement using `cdev` arrays and dynamic minor numbers.
-* Support scalable multi-device architecture.
+* Implement `poll()`and `select()` support to allow user-space applications to monitor multiple devices simultaneously.
+* Expose statistics via `\proc` and `sys`
+* Configure devices using `sysfs` instead of `ioctl`
+* Define multiple event devices in device tree and dynamically create devices based on device entries.
+* Implement `cdev` arrays to support scalable multi-device architecture.
 
 
 ## Target Build System
