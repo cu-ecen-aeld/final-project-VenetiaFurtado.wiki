@@ -1,5 +1,32 @@
 ## Overview
-TBD: Add your project overview, including goals and motivation. Include at least one block diagram showing all hardware components and interactions.
+This project implements a ****Virtual Multi-Channel Event Driver**** on a Raspberry Pi using the Linux kernel.
+The driver manages multiple independent event sources, each exposed as a separate character device, for example:
+* `/dev/event0`
+* `/dev/event1`
+* `/dev/event2`
+
+Each device will generate I/O multiplexing using `poll()` and `select`. The project will use a kernel thread to simulate event generation.  
+### Goals
+The primary goal of this project is to implement and demonstrate the following Linux kernel driver concepts:
+1. ****`poll()` & `select()` support****  
+* Enable blocking reads and event notification.
+* Allow user-space applications to monitor multiple devices simultaneously.
+2. ****Expose statistics via `/proc` or `/sys`****  
+* Per-device event count.
+* Number of reads.
+* Dropped events.
+3. ****Use `sysfs` instead of `ioctl`****
+* Configure devices via `sysfs` entries.
+4. ****Device Tree integration****
+* Define multiple event devices in Device Tree.
+* Dynamically create devices based on device entries.
+5. ****Top-half vs Bottom-half handling****
+* Simulate interrupt handling structure.
+* Use workqueues or similar mechanisms for deferred processing.
+6.**** Multiple device instances****
+* Implement using `cdev` arrays and dynamic minor numbers.
+* Support scalable multi-device architecture.
+
 
 ## Target Build System
 TBD: Mention whether you plan to use buildroot or Yocto.
