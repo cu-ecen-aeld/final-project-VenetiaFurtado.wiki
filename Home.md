@@ -1,1 +1,1 @@
-Welcome to the final-project-VenetiaFurtado wiki!
+# ECEN 5713 Final Project (Spring 2026)
