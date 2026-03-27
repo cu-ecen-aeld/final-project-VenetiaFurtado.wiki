@@ -16,10 +16,10 @@ The primary goal of this project is to implement and demonstrate the following L
 
 
 ## Target Build System
-TBD: Mention whether you plan to use buildroot or Yocto.
+Buildroot will be used to configure and build the embedded Linux system, including integration of the custom kernel driver.
 
 ## Hardware Platform
-TBD: Mention hardware platform you plan to use. Include additional detail about how you plan to support with your build platform, including links to relevant documentation, if not in the list of currently [Supported Hardware](https://github.com/cu-ecen-aeld/aesd-assignments/wiki/Supported-Hardware-Platforms).
+The project will run on a Raspberry Pi 4B.
 
 TBD: Mention the number and type of boards you would like to borrow from the department for your project or if you plan to source the hardware yourself.
 
