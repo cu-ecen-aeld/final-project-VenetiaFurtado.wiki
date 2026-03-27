@@ -14,6 +14,12 @@ The primary goal of this project is to implement and demonstrate the following L
 * Define multiple event devices in device tree and dynamically create devices based on device entries.
 * Implement `cdev` arrays to support scalable multi-device architecture.
 
+### Motivation
+The primary motivation for this project is to explore concepts in the Linux kernel driver that were not fully explored in previous assignments. While earlier work covered character device operations such as `open()`, `read()`, `write()`, and `ioctl()`, this project aims to deepen understanding of I/O multiplexing (poll()/select()), device tree–based configuration, sysfs interfaces for runtime control, and scalable driver design using multiple device instances. It also provides practical exposure to concurrency and deferred processing concepts, such as top-half and bottom-half handling. 
+
+
+### Block Diagram
+
 
 ## Target Build System
 Buildroot will be used to configure and build the embedded Linux system, including integration of the custom kernel driver.
