@@ -31,14 +31,14 @@ TBD: Mention any open source project content you intend to use with the project,
 * Scripting concepts.
 
 ## New Content
-TBD: Mention the new content you plan to cover with your assignment, separating between items we've discussed in class already but not included in previous assignments and items we have not yet discussed in class.
-
-## Shared Material
 * Implementing `poll()` and `select()` in a device driver.
 * Parsing device tree entries to configure devices.
 * Using `sysfs` for runtime configuration (instead of `ioctl`).
 * Kernel threads for event generation.
 * Workqueues or bottom-half mechanisms for deferred processing.
+
+## Shared Material
+Not applicable
 
 ## Source Code Organization
 TBD: Modify the content below:
