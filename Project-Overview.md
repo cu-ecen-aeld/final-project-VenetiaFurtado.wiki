@@ -21,8 +21,6 @@ Buildroot will be used to configure and build the embedded Linux system, includi
 ## Hardware Platform
 The project will run on a Raspberry Pi 4B.
 
-TBD: Mention the number and type of boards you would like to borrow from the department for your project or if you plan to source the hardware yourself.
-
 ## Open Source Projects Used
 TBD: Mention any open source project content you intend to use with the project, beyond the base platform buildroot/yocto packages already used in assignments.
 
