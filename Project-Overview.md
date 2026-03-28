@@ -1,15 +1,14 @@
 ## Overview
 This project implements a ****Multi-Channel Event Driver**** on a Raspberry Pi using the Linux kernel.
-The driver will create multiple device files. Each device will generate I/O multiplexing using `poll()` and `select`. Events will be generated using a BME280 sensor connected via I2C.
+The driver will create multiple device files. Each device will generate I/O multiplexing using `poll()` and `select`. A kernel thread will periodically poll a BME280 sensor, and generate an event whenever the measured temperature exceeds a defined threshold.
 ### Goals
 The primary goal of this project is to implement and demonstrate the following Linux kernel driver concepts:
 * Implement `poll()`and `select()` support to allow user-space applications to monitor multiple devices simultaneously.
-* Expose statistics via `/proc` and `/sys`
+* Expose statistics via `/proc`
 * Configure devices using `sysfs` instead of `ioctl`
-* Define multiple event devices in device tree and dynamically create devices based on device entries.
 
 ### Motivation
-The primary motivation for this project is to explore concepts in the Linux kernel driver that were not fully explored in previous assignments. While earlier work covered character device operations such as `open()`, `read()`, `write()`, and `ioctl()`, this project aims to deepen understanding of I/O multiplexing (poll()/select()), device tree–based configuration, sysfs interfaces for runtime control, and scalable driver design using multiple device instances. It also provides practical exposure to concurrency and deferred processing concepts, such as top-half and bottom-half handling. 
+The primary motivation for this project is to explore concepts in the Linux kernel driver that were not fully explored in previous assignments. While earlier work covered character device operations such as `open()`, `read()`, `write()`, and `ioctl()`, this project aims to deepen understanding of I/O multiplexing (poll()/select()), sysfs interfaces for runtime control, and scalable driver design using multiple device instances.
 
 
 ### Block Diagram
@@ -36,18 +35,16 @@ I2C driver
 * Implementing `poll()` and `select()` in a device driver.
 * Parsing device tree entries to configure devices.
 * Using `sysfs` for runtime configuration (instead of `ioctl`).
-* Workqueues or bottom-half mechanisms for deferred processing.
 
 ## Shared Material
-Not applicable
+The I2C driver for the BME280 will be reused from my ECEN5813 final project.
 
 ## Source Code Organization
-Buildroot or Yocto Repository will be hosted at [TBD]
-
-ApplicationX code will be hosted in in a repository at [TBD]
+[Buildroot](https://github.com/cu-ecen-aeld/final-project-VenetiaFurtado)  
+[Application](https://github.com/VenetiaFurtado/Multi_Channel_Event_Driver)
 
 ## Team project members:
 Venetia Furtado
 
 ## Schedule Page
-TBD: Include link to shared schedule wiki page below.[text](url)
+[Project Schedule](https://github.com/users/VenetiaFurtado/projects/1/views/1)
