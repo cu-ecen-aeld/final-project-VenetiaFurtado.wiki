@@ -11,6 +11,8 @@ The goal of this project is to implement and demonstrate the following Linux ker
 ### Motivation
 The primary motivation for this project is to explore concepts in the Linux kernel driver that were not fully explored in previous assignments. While earlier work covered character device operations such as `open()`, `read()`, `write()`, and `ioctl()`, this project aims to deepen understanding of I/O multiplexing (`poll()`/`select()`), `sysfs` interfaces for runtime configuration, and `/proc` filesystem to expose device statistics.
 
+***NOTE:** Since it is difficult to generate consistent real-world temperature, pressure, or humidity fluctuations with an actual sensor, events will be triggered using synthetic data by selecting random values within a predefined range directly in kernel space. Actual sensor data will be exposed via `/proc` filesystem.
+
 
 ### Block Diagram
 
