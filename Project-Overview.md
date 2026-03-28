@@ -15,6 +15,7 @@ The primary motivation for this project is to explore concepts in the Linux kern
 
 
 ### Block Diagram
+![block](images/block.png)
 
 
 ## Target Build System
