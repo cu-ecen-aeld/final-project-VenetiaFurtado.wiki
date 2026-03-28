@@ -1,14 +1,15 @@
 ## Overview
 This project implements a ****Multi-Channel Event Driver**** on a Raspberry Pi using the Linux kernel.
-The driver will create multiple device files. Each device will generate I/O multiplexing using `poll()` and `select`. A kernel thread will periodically poll a BME280 sensor, and generate an event whenever the measured temperature exceeds a defined threshold.
+The driver will expose multiple device nodes, one for each measured parameter (temperature, humidity, pressure).  User-space process will monitor multiple device nodes using `poll()` and `select()`. A kernel thread will periodically poll a BME280 sensor and generate events whenever the measured parameters  exceeds a configurable threshold.
+
 ### Goals
-The primary goal of this project is to implement and demonstrate the following Linux kernel driver concepts:
-* Implement `poll()`and `select()` support to allow user-space applications to monitor multiple devices simultaneously.
-* Expose statistics via `/proc`
-* Configure devices using `sysfs` instead of `ioctl`
+The goal of this project is to implement and demonstrate the following Linux kernel driver concepts:
+* Implement `poll()`and `select()` support to allow user-space applications to monitor multiple device nodes simultaneously.
+* Expose sensor statistics and driver metadata via `/proc` filesystem.
+* Provide runtime configuration of thresholds and parameters via `sysfs` entries instead of `ioctl`
 
 ### Motivation
-The primary motivation for this project is to explore concepts in the Linux kernel driver that were not fully explored in previous assignments. While earlier work covered character device operations such as `open()`, `read()`, `write()`, and `ioctl()`, this project aims to deepen understanding of I/O multiplexing (poll()/select()), sysfs interfaces for runtime control, and scalable driver design using multiple device instances.
+The primary motivation for this project is to explore concepts in the Linux kernel driver that were not fully explored in previous assignments. While earlier work covered character device operations such as `open()`, `read()`, `write()`, and `ioctl()`, this project aims to deepen understanding of I/O multiplexing (poll()/select()), sysfs interfaces for runtime configuration, and `/proc` filesystem to expose device statistics.
 
 
 ### Block Diagram
