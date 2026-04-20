@@ -35,11 +35,11 @@ In the `poll()` implementation, the flags `high_flag` and `low_flags` are critic
 
 ### 3. `sysfs()` implementation
 Understanding the `show()`/`store` functions and attributes in `sysfs`:
-* `show` is called when you `cat` the file. It allows userspace applications to reads from kernel.
+* `show` is called when you `cat` the file. It allows userspace applications to read from kernel.
 * `store` is called when you `echo` into a file. It allows userspace applications to write into the kernel.
-* Attributes acts as bridges between the userspace and kernel space. They turn internel kernel variables into files that users can read/write into. Attributes can be:
+* Attributes acts as bridges between the userspace and kernel space. They turn internal kernel variables into files that users can read/write into. Attributes can be:
 * RW(read-write) - configure behaviour
-* RO(ready-only) - view statistics
+* RO(read-only) - view statistics
 * WO(write-only) (not used in this project).
 
 ### 4. Reading all available documentation before starting a project
