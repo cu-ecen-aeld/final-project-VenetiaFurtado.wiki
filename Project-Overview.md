@@ -43,6 +43,11 @@ The BME280 sensor provides real environmental data (temperature, humidity, press
 ## Shared Material
 The I2C driver for the BME280 will be reused from my ECEN5813 final project.
 
+## Changes from initial proposal
+* At the project proposal stage, I initially planned to implement both `poll()` and `select()`. However, after further reading, I realized that implementing the `poll()` file operation in the driver is sufficient to support both `poll()` and `select()` system calls from user space. This is because, within the kernel, `select()` and `poll()` rely on the same underlying mechanism to determine whether a file descriptor is ready. As a result, once the `.poll` callback is implemented in the driver, user-space applications can use either `poll()` or `select()` without requiring any additional implementation in the driver.
+
+* Initially, `procfs` was considered for exposing this information. However, after further reading, it was not used because `procfs` is generally intended for process-related (for e.g., info about a specific PID, memory, state etc.,) or system-wide information (such as CPU details or memory usage), whereas the statistics shown here are device-specific. Since the driver already uses `sysfs` for configuration (temperature thresholds) extending `sysfs` to include statistics provides a cleaner and more consistent design.
+
 ## Source Code Organization
 [Buildroot](https://github.com/cu-ecen-aeld/final-project-VenetiaFurtado)  
 [Application](https://github.com/VenetiaFurtado/Multi_Sensor_Event_Driver)
