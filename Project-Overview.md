@@ -1,17 +1,17 @@
 ## Overview
 This project implements a ****Multi-Sensor Event Driver**** on a Raspberry Pi using the Linux kernel.
-The driver will expose multiple device nodes, one for each measured parameter (temperature, humidity, pressure).  User-space process will monitor multiple device nodes using `poll()` or `select()`. A kernel thread will periodically poll a BME280 sensor and generate events whenever the measured parameters  exceeds a configurable threshold.
+The driver will expose multiple device nodes, one for each measured parameter (temperature, humidity, pressure).  User-space process will monitor multiple device nodes using `poll()`. A kernel thread will periodically poll a BME280 sensor and generate events whenever the measured parameters  exceeds a configurable threshold.
 
 ### Goals
 The goal of this project is to implement and demonstrate the following Linux kernel driver concepts:
-* Implement `poll()`and `select()` support to allow user-space applications to monitor multiple device nodes simultaneously.
-* Expose sensor statistics and driver metadata via `/proc` filesystem.
+* Implement `poll()` support to allow user-space applications to monitor multiple device nodes simultaneously.
+* Expose sensor statistics (low temperature and high temperature event counts, average temperature) via `sysfs`.
 * Provide runtime configuration of thresholds and parameters via `sysfs` entries instead of `ioctl`
 
 ### Motivation
-The primary motivation for this project is to explore concepts in the Linux kernel driver that were not fully explored in previous assignments. While earlier work covered character device operations such as `open()`, `read()`, `write()`, and `ioctl()`, this project aims to deepen understanding of I/O multiplexing (`poll()`/`select()`), `sysfs` interfaces for runtime configuration, and `/proc` filesystem to expose device statistics.
+The primary motivation for this project is to explore concepts in the Linux kernel driver that were not fully explored in previous assignments. While earlier work covered character device operations such as `open()`, `read()`, `write()`, and `ioctl()`, this project aims to deepen understanding of I/O multiplexing (`poll()`), `sysfs` interfaces for runtime configuration and ,expose device statistics.
 
-***NOTE:** Since it is difficult to generate consistent real-world temperature, pressure, or humidity fluctuations with an actual sensor, events will be triggered using synthetic data by selecting random values within a predefined range directly in kernel space. Actual sensor data will be exposed via `/proc` filesystem.
+***NOTE:** Since it is difficult to generate consistent real-world temperature, pressure, or humidity fluctuations with an actual sensor, events will be triggered using synthetic data by selecting random values within a predefined range directly in kernel space. Actual sensor data will be exposed via `/sysfs` filesystem.
 
 
 ### Block Diagram
@@ -36,9 +36,9 @@ The BME280 sensor provides real environmental data (temperature, humidity, press
 * Scripting concepts.
 
 ## New Content
-* Implementing `poll()` and `select()` in a device driver.
+* Implementing `poll()` in a device driver.
 * Using `sysfs` for runtime configuration (instead of `ioctl`).
-* Using `/proc` filesystem to expose sensor statistics and driver metadata.
+* The `cat` and `echo` commands will be used to interact with the driver through the `sysfs` interface. This will be implemented using `show` and `store` functions along with corresponding `sysfs` attributes.
 
 ## Shared Material
 The I2C driver for the BME280 will be reused from my ECEN5813 final project.
