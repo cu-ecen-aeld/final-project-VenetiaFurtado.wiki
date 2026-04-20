@@ -31,7 +31,7 @@ static ssize_t high_temp_threshold_show(struct device *dev, struct device_attrib
 ```
 
 ### 2. `poll()` implementation
-In the `poll()` implementation, the flags `high_flag` and `low_flags` are critical. Without it, there's a race condition: event could happen between poll() returning and read() being called. The flag ensures no event is missed. read() clears it so next poll() blocks again.
+In the `poll()` implementation, the flags `high_flag` and `low_flags` are critical. Without it, there's a race condition: event could happen between `poll()` returning and `read()` being called. The flag ensures no event is missed. `read()` clears it so next `poll()` blocks again.
 
 ### 3. `sysfs()` implementation
 Understanding the `show()`/`store` functions and attributes in `sysfs`:
