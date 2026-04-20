@@ -11,3 +11,36 @@ For the event notification system for temperature threshold crossings, the drive
 ## Challenges
 
 ## Lessons Learned
+### 1. Binary vs ASCII problem:
+After loading my I2C driver, I ran `cat /dev/bme280_temp` to read temperature values but got garbage output instead of numbers. This taught me an important lesson about how data is represented between kernel and userspace. My driver's `user_read()` function was sending raw binary data (for example, I initially sent `0x24` as a test value). The `cat` command, however, expected ASCII text data. When cat received binary bytes it couldn't interpret as readable characters and printed garbage.
+* Solution using `hexdump`: With help from ChatGPT, I wrote a script called `sensor_data.sh` that uses the `hexdump` utility. `hexdump` reads the raw binary data from my device node and converts it into a decimal string (in human readable format). The script then applies the proper scaling factors (dividing by 100 for temperature, 1024 for humidity, and 25600 for pressure) to display the actual sensor values.
+
+```
+temp=$(hexdump -v -e '"%d\n"' -n 4 /dev/bme280_temp)
+echo "$(awk "BEGIN {printf \"Sensor data: Temperature reading = %.2f °C\", $temp/100}")"
+```
+* Solution using `sprintf`: As the project progressed, I learned that there's a cleaner solution. This is why when I implemented `sysfs`, I used `sprintf()` in my `show()` functions and `cat` would work perfectly without the need of writing a script. `sprintf()` is a kernel function that converts binary data into formatted text strings. 
+
+```
+//My sysfs implementation example (for high temperature events)
+static ssize_t high_temp_threshold_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+    return sprintf(buf, "%d\n", high_temp_threshold);
+}
+
+```
+
+### 2. `poll()` implementation
+In the `poll()` implementation, the flags `high_flag` and `low_flags` are critical. Without it, there's a race condition: event could happen between poll() returning and read() being called. The flag ensures no event is missed. read() clears it so next poll() blocks again.
+
+### 3. `sysfs()` implementation
+Understanding the `show()`/`store` functions and attributes in `sysfs`:
+* `show` is called when you `cat` the file. It allows userspace applications to reads from kernel.
+* `store` is called when you `echo` into a file. It allows userspace applications to write into the kernel.
+* Attributes acts as bridges between the userspace and kernel space. They turn internel kernel variables into files that users can read/write into. Attributes can be:
+* RW(read-write) - configure behaviour
+* RO(ready-only) - view statistics
+* WO(write-only) (not used in this project).
+
+### 4. Reading all available documentation before starting a project
+I wasted hours debugging my I2C setup in Buildroot because I missed reading the course Wiki's debugging tips. Reading all documentation upfront would have saved me from struggling with device configuration and unreliable sensor readings initially.
