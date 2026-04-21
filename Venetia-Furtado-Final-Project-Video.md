@@ -9,9 +9,9 @@ For the event notification system for temperature threshold crossings, the drive
 # Video Outline
 
 ## Challenges
-1. Setting up the correct kernel configurations and device tree overlays in buildroot to enable I2C support and detect the sensor at boot. Initially had trouble with unreliable sensor readings and configuration problems.
-2. Sharing data between kernel threads (sensor reader thread, synthetic event thread) and user read operations required proper locking with `mutex_lock()`/`mutex_unlock()` to prevent corrupted readings.
-3. Understanding that the BME280 sensor returns floating-point values, but the kernel avoids floating-point operations.
+* Setting up the correct kernel configurations and device tree overlays in buildroot to enable I2C support and detect the sensor at boot. Initially had trouble with unreliable sensor readings and configuration problems.
+* Sharing data between kernel threads (sensor reader thread, synthetic event thread) and user read operations required proper locking with `mutex_lock()`/`mutex_unlock()` to prevent corrupted readings.
+* Understanding that the BME280 sensor returns floating-point values, but the kernel avoids floating-point operations.
 
 ## Lessons Learned
 ### 1. Binary vs ASCII problem:
