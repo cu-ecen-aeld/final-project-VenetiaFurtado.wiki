@@ -14,7 +14,7 @@ For the event notification system for temperature threshold crossings, the drive
 * Understanding that the BME280 sensor returns floating-point values, but the kernel avoids floating-point operations.
 
 ## Lessons Learned
-### 1. Binary vs ASCII problem:
+### 1. Binary vs ASCII problem
 After loading my I2C driver, I ran `cat /dev/bme280_temp` to read temperature values but got garbage output instead of numbers. This taught me an important lesson about how data is represented between kernel and userspace. My driver's `user_read()` function was sending raw binary data (for example, I initially sent `0x24` as a test value). The `cat` command, however, expected ASCII text data. When cat received binary bytes it couldn't interpret as readable characters and printed garbage.
 * Solution using `hexdump`: With help from ChatGPT, I wrote a script called `sensor_data.sh` that uses the `hexdump` utility. `hexdump` reads the raw binary data from my device node and converts it into a decimal string (in human readable format). The script then applies the proper scaling factors (dividing by 100 for temperature, 1024 for humidity, and 25600 for pressure) to display the actual sensor values.
 
