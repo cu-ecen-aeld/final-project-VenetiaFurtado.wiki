@@ -3,10 +3,14 @@ This project implements a Linux kernel driver for the BME280 environmental senso
 
 For the event notification system for temperature threshold crossings, the driver also creates two additional device nodes (`/dev/high_temperature_event` and `/dev/low_temperature_event`) that support `poll()`. Userspace applications can use `poll()` on these event devices, which causes the kernel to put the process to sleep on wait queues (`wq_high` and `wq_low`). When the synthetic temperature thread detects that the current temperature has crossed configurable thresholds, it sets event flags and calls `wake_up_interruptible()` to wake sleeping processes, which then reads the temperature value that triggered the event. Additionally, the driver exports six `sysfs` attributes (`high_temp_threshold`, `low_temp_threshold`, `event_generation_enabled`, `high_event_count`, `low_event_count`, and `avg_temp`) using `sysfs_create_group()`, each implementing `show()` and `store()` functions to allow runtime configuration and statistics monitoring without the requirement of driver recompilation. The driver properly handles concurrency with mutex locks, maintains statistics counters protected by `stats_lock`, and includes proper cleanup in the `remove()` function that de-registers device nodes, stops kernel threads, and removes `sysfs` groups.
 
-
-
-
 # Video Outline
+[Final Project Demo Video](https://drive.google.com/drive/folders/1GtRCQwvFIv0zlOMk_smNwTaS5XDA8tev?usp=drive_link)
+
+The video demonstrates:
+* Hardware setup
+* Buildroot setup for RPi firmware and I2C tools
+* Code Walkthrough
+* Project demo
 
 ## Challenges
 * Setting up the correct kernel configurations and device tree overlays in buildroot to enable I2C support and detect the sensor at boot. Initially had trouble with unreliable sensor readings and configuration problems.
